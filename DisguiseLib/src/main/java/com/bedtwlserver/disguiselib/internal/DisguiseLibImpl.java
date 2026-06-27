@@ -538,7 +538,8 @@ public class DisguiseLibImpl implements DisguiseAPI, Listener {
 
     // ── Cleanup ──────────────────────────────────────────────
 
-    public void disable() {
+    @Override
+    public void shutdown() {
         for (Player player : Bukkit.getOnlinePlayers()) {
             if (isDisguised(player)) {
                 undisguise0(player);

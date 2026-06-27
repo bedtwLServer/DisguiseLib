@@ -13,7 +13,6 @@
 
     <modules>
         <module>DisguiseLib</module>
-        <module>DisguiseLib-v1_8_R3</module>
     </modules>
 
     <properties>
@@ -21,4 +20,38 @@
         <maven.compiler.source>1.8</maven.compiler.source>
         <maven.compiler.target>1.8</maven.compiler.target>
     </properties>
+
+    <!-- Optional profile: include 1.8 support (requires Spigot 1.8.8 full jar) -->
+    <profiles>
+        <profile>
+            <id>with-1_8</id>
+            <modules>
+                <module>DisguiseLib-v1_8_R3</module>
+            </modules>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-shade-plugin</artifactId>
+                        <version>3.6.0</version>
+                        <configuration>
+                            <artifactSet>
+                                <includes>
+                                    <include>com.bedtwlserver.disguiselib:*</include>
+                                </includes>
+                            </artifactSet>
+                        </configuration>
+                        <executions>
+                            <execution>
+                                <phase>package</phase>
+                                <goals>
+                                    <goal>shade</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 </project>

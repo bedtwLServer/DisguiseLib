@@ -92,4 +92,10 @@ public interface DisguiseAPI {
      * @throws EventCancelledException if the event was cancelled
      */
     EntityType undisguise(Player player, boolean fireEvent);
+
+    /**
+     * Shutdown the library — removes all active disguises and cleans up.
+     * Called automatically by the plugin on disable.
+     */
+    void shutdown();
 }

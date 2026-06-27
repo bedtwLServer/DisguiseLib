@@ -1,0 +1,7 @@
+name: DisguiseLib
+version: 1.0.0
+main: com.bedtwlserver.disguiselib.DisguiseLibPlugin
+api-version: 1.13
+author: ItsGlobally
+description: Lightweight disguise library for Minecraft 1.8 and 1.19.3+
+website: https://github.com/bedtwLServer/DisguiseLib
