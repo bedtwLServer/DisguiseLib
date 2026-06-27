@@ -12,6 +12,7 @@
     <description>Lightweight disguise library for 1.8 and 1.19.3+</description>
 
     <modules>
+        <module>DisguiseLib-api</module>
         <module>DisguiseLib</module>
     </modules>
 
@@ -28,30 +29,6 @@
             <modules>
                 <module>DisguiseLib-v1_8_R3</module>
             </modules>
-            <build>
-                <plugins>
-                    <plugin>
-                        <groupId>org.apache.maven.plugins</groupId>
-                        <artifactId>maven-shade-plugin</artifactId>
-                        <version>3.6.0</version>
-                        <configuration>
-                            <artifactSet>
-                                <includes>
-                                    <include>com.bedtwlserver.disguiselib:*</include>
-                                </includes>
-                            </artifactSet>
-                        </configuration>
-                        <executions>
-                            <execution>
-                                <phase>package</phase>
-                                <goals>
-                                    <goal>shade</goal>
-                                </goals>
-                            </execution>
-                        </executions>
-                    </plugin>
-                </plugins>
-            </build>
         </profile>
     </profiles>
 </project>

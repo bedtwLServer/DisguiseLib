@@ -13,6 +13,7 @@
     <artifactId>DisguiseLib</artifactId>
     <packaging>jar</packaging>
     <name>DisguiseLib Core</name>
+    <description>Standalone Bukkit plugin — shades the API + implementation</description>
 
     <repositories>
         <repository>
@@ -26,6 +27,12 @@
     </repositories>
 
     <dependencies>
+        <dependency>
+            <groupId>com.bedtwlserver.disguiselib</groupId>
+            <artifactId>DisguiseLib-api</artifactId>
+            <version>1.0.0</version>
+            <scope>compile</scope>
+        </dependency>
         <dependency>
             <groupId>org.spigotmc</groupId>
             <artifactId>spigot-api</artifactId>
@@ -56,6 +63,26 @@
                     <source>1.8</source>
                     <target>1.8</target>
                 </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+                <version>3.6.0</version>
+                <configuration>
+                    <artifactSet>
+                        <includes>
+                            <include>com.bedtwlserver.disguiselib:*</include>
+                        </includes>
+                    </artifactSet>
+                </configuration>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>shade</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>
